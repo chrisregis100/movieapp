@@ -1,7 +1,7 @@
 import { MaterialIcons } from "@expo/vector-icons";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { StatusBar } from "react-native";
+import { StatusBar } from "expo-status-bar";
 import { FavoritesProvider } from "../context/FavoritesContext";
 import DetailsScreen from "../screens/DetailsScreen";
 import FavoritesScreen from "../screens/FavoritesScreen";
@@ -23,7 +23,7 @@ function HomeStack() {
 export default function App() {
   return (
     <FavoritesProvider>
-      <StatusBar barStyle="light-content" />
+      <StatusBar style="light" translucent />
       <Tab.Navigator
         screenOptions={({ route }) => ({
           tabBarIcon: ({ color, size }) => {
@@ -38,6 +38,7 @@ export default function App() {
             return null;
           },
 
+          headerShown: false,
           tabBarActiveTintColor: "#e50914",
           tabBarInactiveTintColor: "#999",
         })}
